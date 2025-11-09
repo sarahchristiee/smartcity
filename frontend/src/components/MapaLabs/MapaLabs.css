@@ -1,0 +1,102 @@
+.mapaWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.mapaContainer {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mapaContainer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.mapaContainer p {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-family: "Alata", sans-serif;
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  height: 8vh;
+  font-weight: bold;
+  background: #2D8997;
+  border-radius: 8px;
+  padding: 0.4em 0.6em;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+
+.mapaContainer p:hover {
+  background: #00703c;
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Posições */
+.a03 {
+  top: 38%;
+  left: 35.4%;
+  width: 7%;
+}
+
+.a01 {
+  top: 38%;
+  left: 47.8%;
+  width: 12%;
+}
+
+.a04 {
+  top: 78%;
+  left: 30.6%;
+  width: 13.5%;
+}
+
+.a02 {
+  top: 78%;
+  left: 47%;
+  width: 13.5%;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+  .mapaContainer p {
+    font-size: clamp(0.6rem, 1.8vw, 0.9rem);
+    padding: 0.3em 0.5em;
+  }
+
+  .a03, .a01, .a04, .a02 {
+    width: 16%;
+  }
+}
+
+@media (max-width: 480px) {
+  .mapaContainer {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .mapaContainer p {
+    font-size: clamp(0.55rem, 2vw, 0.8rem);
+    padding: 0.25em 0.4em;
+    border-radius: 6px;
+  }
+
+  .a03, .a01, .a04, .a02 {
+    width: 20%;
+  }
+}
