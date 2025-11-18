@@ -1,0 +1,84 @@
+.sideMenu {
+  width: 60px;
+  background-color: var(--fundo-cor);
+  color: var(--icone-cor);
+  font-family: var(--fonte-principal);
+  height: 100vh;
+  transition: width 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.sideMenu.open {
+  width: 200px;
+}
+
+/* Toggle lateral com animação */
+.sideMenuToggle {
+  position: absolute;
+  right: -12px; /* fora do menu */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--icone-cor);
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.sideMenuToggle:hover {
+  color: #505050;
+}
+
+/* Linha que se transforma em seta */
+.sideMenuLine {
+  width: 2px;
+  height: 24px;
+  background-color: var(--icone-cor);
+  transition: transform 0.3s, width 0.3s, height 0.3s;
+  transform-origin: center;
+}
+
+/* Quando aberto, linha gira para se transformar em seta */
+.sideMenu.open .sideMenuLine {
+  transform: rotate(45deg) scale(1.2,1.2);
+}
+
+/* Lista do menu */
+.sideMenuList {
+  list-style: none;
+  padding: 0;
+  margin-top: 50px;
+  width: 100%;
+}
+
+.sideMenuItem {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.sideMenuItem:hover {
+  background-color: #adadad;
+}
+
+.sideMenuLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.sideMenuLabel {
+  margin-left: 15px;
+  font-size: 16px;
+}

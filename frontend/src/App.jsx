@@ -1,9 +1,17 @@
-import MapaLabs from './components/MapaLabs/MapaLabs'
+import SideMenu from './components/SideMenu/SideMenu';
+import Home from './Pages/Home/Home';
+import Ambientes from './Pages/Ambientes/Ambientes';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <MapaLabs />
-    </div>
+    <Router>
+      <SideMenu />
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/Ambientes' element={<Ambientes />} />
+      </Routes>
+    </Router>
   );
 }
 
