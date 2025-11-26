@@ -2,7 +2,7 @@ import './Home.css'
 import '../../App.css'
 import Logo from '../../assets/imagens/logo.svg'
 
-import { MdOutlineSensors } from "react-icons/md";
+import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
 
 export default function Home() {
   return (
@@ -53,16 +53,26 @@ export default function Home() {
       </section>
 
       <section className='dadosBalao'>
-                <div className='tituloBalaoDados'>
+        <div className='tituloBalaoDados'>
           <h2>Sensores Ativos</h2> <MdOutlineSensors className='iconeMenu' />
         </div>
         <p>300</p>
       </section>
 
       <section className='dadosBalao'>
-        <h2>Locais Cadastrados</h2>
+        <div className='tituloBalaoDados'>
+          <h2>Total Locais</h2> <MdOutlineSensors className='iconeMenu' />
+        </div>
         <p>4</p>
       </section>
+    </article>
+
+    <article className='contato'>
+      <h2>Contato</h2>
+      <p>Fale Conosco e Tire Suas Dúvidas</p>
+      <p><MdEmail />Email: smartcity@contato.com</p>
+      <p><MdPhone />Telefone: (19)94002-8922</p>
+      <a href="">Entre em Contato</a>
     </article>
     
     </>
