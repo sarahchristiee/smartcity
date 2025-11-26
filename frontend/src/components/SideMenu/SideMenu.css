@@ -2,23 +2,26 @@
   width: 60px;
   background-color: var(--fundo-cor);
   color: var(--icone-cor);
-  font-family: var(--fonte-principal);
+  font-family: var(--fonte);
+  border-right: 1px solid rgba(128, 128, 128, 0.279);
   height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
   transition: width 0.3s;
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
+  z-index: 1000;
 }
 
 .sideMenu.open {
   width: 200px;
 }
 
-/* Toggle lateral com animação */
 .sideMenuToggle {
   position: absolute;
-  right: -12px; /* fora do menu */
+  right: -12px;
   top: 50%;
   transform: translateY(-50%);
   width: 24px;
@@ -33,28 +36,35 @@
 }
 
 .sideMenuToggle:hover {
-  color: #505050;
+  color: #c2c2c2;
 }
 
-/* Linha que se transforma em seta */
 .sideMenuLine {
-  width: 2px;
-  height: 24px;
+  width: 0.8vh;
+  height: 8vh;
+  border-radius: 10vh;
   background-color: var(--icone-cor);
   transition: transform 0.3s, width 0.3s, height 0.3s;
   transform-origin: center;
 }
 
-/* Quando aberto, linha gira para se transformar em seta */
 .sideMenu.open .sideMenuLine {
-  transform: rotate(45deg) scale(1.2,1.2);
+  width: 0.8vh;
+  height: 8vh;
+  border-radius: 10vh;
 }
 
-/* Lista do menu */
+.seta {
+  width: 10vh;
+  height: 8vh;
+  color: var(--icone-cor);
+}
+
 .sideMenuList {
   list-style: none;
   padding: 0;
   margin-top: 50px;
+  font-size: 4vh;
   width: 100%;
 }
 
@@ -67,7 +77,7 @@
 }
 
 .sideMenuItem:hover {
-  background-color: #adadad;
+  background-color: var(--hover-cor);
 }
 
 .sideMenuLink {

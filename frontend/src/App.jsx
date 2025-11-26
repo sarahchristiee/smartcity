@@ -2,6 +2,7 @@ import SideMenu from './components/SideMenu/SideMenu';
 import Home from './Pages/Home/Home';
 import Ambientes from './Pages/Ambientes/Ambientes';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import './App.css'
 
 function App() {
   return (

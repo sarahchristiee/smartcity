@@ -1,0 +1,6 @@
+.ambiente{
+    text-align: center;
+    font-family: var(--fonte-principal);
+    color: var(--main-color);
+    font-size: 4vh;
+}

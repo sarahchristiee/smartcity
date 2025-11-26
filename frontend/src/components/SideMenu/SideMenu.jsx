@@ -8,6 +8,8 @@ import {
   FaChevronRight, 
   FaChevronLeft 
 } from "react-icons/fa";
+import { MdOutlineSensors } from "react-icons/md";
+
 import "./SideMenu.css";
 
 function SideMenu() {
@@ -15,10 +17,10 @@ function SideMenu() {
   const [hover, setHover] = useState(false);
 
   const menuItems = [
-    { icon: <FaHome />, label: "Home" },
-    { icon: <FaThermometerHalf />, label: "Sensor" },
-    { icon: <FaMapMarkerAlt />, label: "Local" },
-    { icon: <FaHistory />, label: "Histórico" },
+    { icon: <FaHome />, label: "Home", route: "/" },
+    { icon: <MdOutlineSensors />, label: "Sensor", route: "/sensor" },
+    { icon: <FaMapMarkerAlt />, label: "Local", route: "/Ambientes" },
+    { icon: <FaHistory />, label: "Histórico", route: "/historico" },
   ];
 
   return (
@@ -30,7 +32,7 @@ function SideMenu() {
         onMouseLeave={() => setHover(false)}
       >
         {hover ? (
-          isOpen ? <FaChevronLeft /> : <FaChevronRight />
+          isOpen ? <FaChevronLeft className="seta" /> : <FaChevronRight className="seta" />
         ) : (
           <div className="sideMenuLine" />
         )}
@@ -39,7 +41,7 @@ function SideMenu() {
       <ul className="sideMenuList">
         {menuItems.map((item, index) => (
           <li key={index} className="sideMenuItem">
-            <Link to="/" className="sideMenuLink">
+            <Link to={item.route} className="sideMenuLink">
               {item.icon}
               {isOpen && <span className="sideMenuLabel">{item.label}</span>}
             </Link>

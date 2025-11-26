@@ -1,0 +1,132 @@
+.home{
+    font-family: var(--fonte);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    margin-left: 35vh;
+    font-size: 3vh;
+    font-weight: 300;
+}
+
+.home strong{
+    color: var(--main-color);
+}
+
+h1{
+    font-weight: 300;
+}
+
+.tituloGuia{
+    font-family: var(--fonte);
+    color: var(--icone-color);
+    margin-left: 35vh
+}
+
+.guia{
+    font-family: var(--fonte);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    margin-left: 35vh;
+    font-size: 3vh;
+    font-weight: 300;
+}
+
+.guiaBalao{
+    background-color: white;
+    align-items: center;
+    justify-content: center;
+    font-size: 2vh;
+    text-align: left;
+    width: 45vh;
+    height: 28vh;
+    padding: 0 3vh 0 3vh;
+    border-radius: 4.5vh;
+    margin-right: 5vh;
+    box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
+}
+
+.guiaBalao h2{
+    color: var(--main-color);
+    font-size: 2.5vh;
+    font-weight: 600;
+}
+
+.guiaBalao p{
+    font-size: 2.5vh;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+
+.linha{
+    width: 90%;
+    margin-left: 20px;
+    border: 0;
+    border-top: 1px solid var(--cinza);
+}
+
+.divisor{
+    font-family: var(--fonte);
+    color: var(--icone-cor);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    margin-left: 35vh;
+    font-size: 2.5vh;
+}
+
+.divisor h2{
+    font-weight: 400;
+}
+
+.dados{
+    font-family: var(--fonte);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    margin-left: 35vh;
+    font-size: 3vh;
+    font-weight: 300;
+}
+
+.dadosBalao{
+    background-color: white;
+    font-size: 2vh;
+    text-align: left;
+    width: 45vh;
+    height: 15vh;
+    padding: 0 3vh 3vh 3vh;
+    border-radius: 4.5vh;
+    margin-right: 5vh;
+    box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
+}
+
+.dadosBalao h2{
+    font-size: 2.5vh;
+    font-weight: 600;
+    align-items: center;
+}
+
+.dadosBalao p{
+    position: relative;
+    bottom: 4vh;
+    color: var(--main-color);
+    font-size: 5vh;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.iconeMenu{
+    color: var(--main-color);
+    align-items: center;
+    font-size: 4vh;
+    text-align: right;
+    padding-left: 20vh;
+}
+
+.tituloBalaoDados{
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+}

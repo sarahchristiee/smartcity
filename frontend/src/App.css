@@ -1,8 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap');
 
 :root{
+    --main-color: #027F7D;
     --fundo-cor: #F6F6F6;
-    --hover-cor: #463e3e;
+    --hover-cor: #ffffff;
     --icone-cor: #505050;
-    --fonte-principal: 'Mitr', sans-serif;
+    --cinza: #d4d4d4;
+    --fonte: "Mitr", sans-serif;
+}
+
+body{
+    background-color: var(--fundo-cor);
 }
