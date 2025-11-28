@@ -1,17 +1,23 @@
 import './Home.css'
 import '../../App.css'
 import Logo from '../../assets/imagens/logo.svg'
-
+import { 
+  FaMapMarkerAlt, 
+  FaHistory, 
+} from "react-icons/fa";
 import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
 
 export default function Home() {
   return (
-    <>
+    <main>
     <section className="home">
-      <h1>Bem-vindo ao <strong>Smart City</strong></h1>
+      <div className='bemVindo'>
+       <h1>Bem-vindo ao <strong>Smart City</strong></h1>
       <figure>
-       <img src={Logo} alt="Logo Smart City" />
-      </figure>
+       <img src={Logo} alt="Logo Smart City" className='logo'/>
+      </figure> 
+      </div>
+      
       
     </section>
 
@@ -25,16 +31,19 @@ export default function Home() {
       <section className='guiaBalao'>
         <h2>Sensores</h2>
         <p>Monitore sensores de umidade, luminosidade, temperatura e contador de pessoas</p>
+        <MdOutlineSensors className='iconeFundoSensor' />
       </section>
 
       <section className='guiaBalao'>
         <h2>Ambientes</h2>
         <p>Tenha controle de quais salas cada sensor está captando dados</p>
+        <FaMapMarkerAlt className='iconeFundo'/>
       </section>
 
       <section className='guiaBalao'>
         <h2>Histórico</h2>
         <p>Acesse o histórico de registro de todos os sensores</p>
+        <FaHistory className='iconeFundo'/>
       </section>
     </article>
 
@@ -70,11 +79,14 @@ export default function Home() {
     <article className='contato'>
       <h2>Contato</h2>
       <p>Fale Conosco e Tire Suas Dúvidas</p>
-      <p><MdEmail />Email: smartcity@contato.com</p>
-      <p><MdPhone />Telefone: (19)94002-8922</p>
-      <a href="">Entre em Contato</a>
+      <p className='email'><MdEmail />Email: smartcity@contato.com</p>
+      <div className='ultimaLinha'>
+      <p className='telefone'><MdPhone />Telefone: (19)94002-8922</p>
+      <a>Entre em Contato</a> 
+      </div>
+      
     </article>
     
-    </>
+    </main>
   )
 }

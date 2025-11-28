@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { 
   FaHome, 
-  FaThermometerHalf, 
   FaMapMarkerAlt, 
   FaHistory, 
   FaChevronRight, 
@@ -41,7 +40,7 @@ function SideMenu() {
       <ul className="sideMenuList">
         {menuItems.map((item, index) => (
           <li key={index} className="sideMenuItem">
-            <Link to={item.route} className="sideMenuLink">
+            <Link to={item.route} className="sideMenuLink"  aria-label="Navegação entre páginas">
               {item.icon}
               {isOpen && <span className="sideMenuLabel">{item.label}</span>}
             </Link>
