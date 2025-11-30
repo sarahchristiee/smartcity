@@ -1,9 +1,12 @@
 .ambiente{
-    text-align: center;
     font-family: var(--fonte);
-    font-weight: 700;
-    color: var(--main-color);
-    font-size: 4vh;
+}
+
+.ambiente h1{
+  font-weight: var(--titulo-pagina);
+  text-align: center;
+  font-size: var(--tamanho-titulo);
+  color: var(--main-color);
 }
 
 .butoes{

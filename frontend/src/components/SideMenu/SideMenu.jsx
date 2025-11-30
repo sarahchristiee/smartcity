@@ -5,7 +5,8 @@ import {
   FaMapMarkerAlt, 
   FaHistory, 
   FaChevronRight, 
-  FaChevronLeft 
+  FaChevronLeft, 
+  FaSignOutAlt
 } from "react-icons/fa";
 import { MdOutlineSensors } from "react-icons/md";
 
@@ -17,13 +18,14 @@ function SideMenu() {
 
   const menuItems = [
     { icon: <FaHome />, label: "Home", route: "/" },
-    { icon: <MdOutlineSensors />, label: "Sensor", route: "/sensor" },
+    { icon: <MdOutlineSensors />, label: "Sensor", route: "/Sensores" },
     { icon: <FaMapMarkerAlt />, label: "Local", route: "/Ambientes" },
-    { icon: <FaHistory />, label: "Histórico", route: "/historico" },
   ];
 
   return (
     <div className={`sideMenu ${isOpen ? "open" : ""}`}>
+
+      {/* 🔵 BOTÃO DE ABRIR/FECHAR */}
       <div
         className="sideMenuToggle"
         onClick={() => setIsOpen(!isOpen)}
@@ -37,16 +39,26 @@ function SideMenu() {
         )}
       </div>
 
+      {/* 🔵 LISTA DE ITENS */}
       <ul className="sideMenuList">
         {menuItems.map((item, index) => (
           <li key={index} className="sideMenuItem">
-            <Link to={item.route} className="sideMenuLink"  aria-label="Navegação entre páginas">
+            <Link to={item.route} className="sideMenuLink">
               {item.icon}
               {isOpen && <span className="sideMenuLabel">{item.label}</span>}
             </Link>
           </li>
         ))}
       </ul>
+
+      {/* 🔵 LOGOUT NO FINAL */}
+      <div className="logoutContainer">
+        <div className="sideMenuItem logoutButton">
+          <FaSignOutAlt />
+          {isOpen && <span className="sideMenuLabel">Logout</span>}
+        </div>
+      </div>
+
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function ListaAmbientes() {
   }, []);
 
   return (
-    <div className="lista-ambientes">
+    <div className="listaAmbientes">
       <h2>Lista de Ambientes</h2>
 
       {ambientes.length === 0 ? (

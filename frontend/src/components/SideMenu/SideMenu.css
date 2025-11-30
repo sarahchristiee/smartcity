@@ -5,13 +5,17 @@
   font-family: var(--fonte);
   border-right: 1px solid rgba(128, 128, 128, 0.279);
   height: 100vh;
+
   position: fixed;
   top: 0;
   left: 0;
-  transition: width 0.3s;
+
   display: flex;
   flex-direction: column;
+  justify-content: space-between; /* lista em cima / logout embaixo */
   align-items: center;
+
+  transition: width 0.3s ease;
   z-index: 1000;
 }
 
@@ -19,6 +23,7 @@
   width: 200px;
 }
 
+/* 🔵 BOTÃO DE ABRIR/FECHAR FIXO */
 .sideMenuToggle {
   position: absolute;
   right: -12px;
@@ -26,53 +31,52 @@
   transform: translateY(-50%);
   width: 24px;
   height: 40px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+
   color: var(--icone-cor);
-  user-select: none;
   transition: color 0.2s;
+  z-index: 2000;
 }
 
 .sideMenuToggle:hover {
   color: #c2c2c2;
 }
 
+/* 🔵 Linha vertical */
 .sideMenuLine {
   width: 0.8vh;
   height: 8vh;
   border-radius: 10vh;
   background-color: var(--icone-cor);
-  transition: transform 0.3s, width 0.3s, height 0.3s;
-  transform-origin: center;
+  transition: 0.3s;
 }
 
-.sideMenu.open .sideMenuLine {
-  width: 0.8vh;
-  height: 8vh;
-  border-radius: 10vh;
-}
-
+/* 🔵 Ícones de seta */
 .seta {
   width: 10vh;
   height: 8vh;
   color: var(--icone-cor);
 }
 
+/* 🔵 LISTA */
 .sideMenuList {
   list-style: none;
   padding: 0;
-  margin-top: 50px;
-  font-size: 4vh;
+  margin-top: 50px; 
   width: 100%;
 }
 
+/* 🔵 ITENS */
 .sideMenuItem {
   display: flex;
   align-items: center;
   padding: 15px;
   cursor: pointer;
+  font-size: 3vh;
   transition: background-color 0.2s;
 }
 
@@ -80,6 +84,7 @@
   background-color: var(--hover-cor);
 }
 
+/* 🔵 LINKS */
 .sideMenuLink {
   display: flex;
   align-items: center;
@@ -91,4 +96,24 @@
 .sideMenuLabel {
   margin-left: 15px;
   font-size: 16px;
+}
+
+/* 🔵 LOGOUT NO FINAL */
+.logoutContainer {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.logoutButton:hover {
+  background-color: var(--hover-cor);
 }

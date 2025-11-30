@@ -11,6 +11,7 @@ export default function Home() {
   return (
     <main>
     <section className="home">
+      
       <div className='bemVindo'>
        <h1>Bem-vindo ao <strong>Smart City</strong></h1>
       <figure>
@@ -31,7 +32,7 @@ export default function Home() {
       <section className='guiaBalao'>
         <h2>Sensores</h2>
         <p>Monitore sensores de umidade, luminosidade, temperatura e contador de pessoas</p>
-        <MdOutlineSensors className='iconeFundoSensor' />
+        <MdOutlineSensors className='iconeFundo' />
       </section>
 
       <section className='guiaBalao'>

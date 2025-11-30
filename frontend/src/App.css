@@ -8,6 +8,8 @@
     --cinza: #d4d4d4;
     --icone-fundo: #d4d4d4a4;
     --fonte: "Mitr", sans-serif;
+    --peso-titulo: 400;
+    --tamanho-titulo: 8vh;
 }
 
 body{

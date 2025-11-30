@@ -2,10 +2,9 @@
     font-family: var(--fonte);
     text-align: left;
     display: flex;
-    align-items: center;
-    margin-left: 35vh;
     font-size: 3vh;
     font-weight: 300;
+    margin: 0 auto;
 }
 
 main{
@@ -18,7 +17,11 @@ main{
 
 .bemVindo{
     display: flex;
-    align-items: end;
+    margin-left: 22vh;
+    align-items: center;
+    text-align: left;
+    gap: 2vh;                 
+    width: 100%;               
 }
 
 h1{
@@ -32,7 +35,6 @@ h1{
 .tituloGuia{
     font-family: var(--fonte);
     color: var(--icone-color);
-    margin-left: 35vh
 }
 
 .guia{
@@ -40,18 +42,20 @@ h1{
     text-align: left;
     display: flex;
     align-items: center;
-    margin-left: 35vh;
-    font-size: 3vh;
     font-weight: 300;
+    justify-content: center;
+    width: fit-content;
+    margin-left: 12vh;
 }
 
 .guiaBalao{
+    display: flex;
+    flex-direction: column;
     background-color: white;
-    align-items: center;
     justify-content: center;
     font-size: 2vh;
     text-align: left;
-    width: 100%;
+    width: 24%;
     height: 28vh;
     padding: 0 3vh 0 3vh;
     border-radius: 4.5vh;
@@ -73,24 +77,18 @@ h1{
 
 .iconeFundo{
     color: var(--icone-fundo);
-    padding-left: 42vh;
-    font-size: 8vh;
+    font-size: 7vh;
     position: relative;
-    bottom: 1vh;   
+    bottom: 1vh;
+    left: 84%;
+    bottom: 3vh;
+    z-index: 1;
+
 }
 
-.iconeFundoSensor{
-    color: var(--icone-fundo);
-    padding-left: 40vh;
-    font-size: 10vh;
-    position: relative;
-    bottom: 4vh;   
-}
 
 .linha{
-    width: 90%;
-    margin-left: 20px;
-    border: 0;
+    width: 85%;
     border-top: 1px solid var(--cinza);
 }
 
@@ -99,36 +97,44 @@ h1{
     color: var(--icone-cor);
     text-align: left;
     display: flex;
+    justify-content: center;
     align-items: center;
-    margin-left: 35vh;
     font-size: 2.5vh;
+    margin-left: 10vh;
 }
 
 .divisor h2{
     font-weight: 400;
+    margin-left: 15vh;
 }
 
-.dados{
+
+.dados {
     font-family: var(--fonte);
     text-align: left;
     display: flex;
+    justify-content: center;
     align-items: center;
-    margin-left: 35vh;
-    font-size: 3vh;
-    font-weight: 300;
+    gap: 5vh;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0 auto;
+    margin-left: 4.5vh;
 }
 
-.dadosBalao{
+
+.dadosBalao {
     background-color: white;
     font-size: 2vh;
     text-align: left;
-    width: 100%;
+    width: 24%;
+    min-width: 250px;
     height: 15vh;
     padding: 0 1vh 3vh 3vh;
     border-radius: 4.5vh;
-    margin-right: 5vh;
     box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
 }
+
 
 .dadosBalao h2{
     font-size: 2.5vh;
@@ -163,19 +169,16 @@ h1{
     background-color: var(--main-color);
     box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
     color: white;
-    width: 82%;
-    padding: 2vh 1vh 1vh 3vh;
-    border-radius: 4.5vh;
-    margin-right: 5vh;
+    width: 80%;
+    padding: 2vh 2vh 1vh 3vh;
+    border-radius: 3vh;
     font-family: var(--fonte);
     text-align: left;
     font-size: 2vh;
     display: flex;
     flex-direction: column;
-    margin-left: 35vh;
-    margin-top: 10vh;
-    line-height: 0;   
-     
+    margin: 5vh 0 0 22vh;
+    line-height: 0;
 }
 
 .contato h2{
@@ -184,16 +187,14 @@ h1{
 }
 
 .contato p{
-    align-items: center;
     font-size: 2vh;
+    align-items: center;
 }
 
 .contato a{
     text-decoration: none;
     color: white;
     font-family: var(--fonte);
-    text-align: right;
-    padding-right: 2vh;
     font-size: 2vh;
     border: 1px solid white;
     padding: 2vh;
@@ -211,8 +212,10 @@ h1{
     gap: 1vh;
 }
 
+
 .ultimaLinha{
-    display: inline-flex;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 130vh;
+    margin-top: 2vh;
 }
