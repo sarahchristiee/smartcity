@@ -6,11 +6,7 @@ import Card from '../../components/Card/Card';
 import SensoresAtivos from '../../components/SensoresAtivos/SensoresAtivos';
 import SensoresTipo from '../../components/SensoresTipo/SensoresTipo';
 
-
-import { 
-  FaMapMarkerAlt, 
-  FaHistory, 
-} from "react-icons/fa";
+import { FaMapMarkerAlt, FaHistory } from "react-icons/fa";
 import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
 
 export default function Home() {
@@ -59,38 +55,16 @@ export default function Home() {
     </section>
 
     <article className='dados'>
-      
-      <section className='dadosBalao'>
-        <div className='tituloBalaoDados'>
-          <h2>Total Sensores</h2> <MdOutlineSensors className='iconeMenu' />
-        </div>        
-        <p>500</p>
-      </section>
-
-      <section className='dadosBalao'>
-        <div className='tituloBalaoDados'>
-          <h2>Sensores Ativos</h2> <MdOutlineSensors className='iconeMenu' />
-        </div>
-        <p>300</p>
-      </section>
-
-      <section className='dadosBalao'>
-        <div className='tituloBalaoDados'>
-          <h2>Total Locais</h2> <FaMapMarkerAlt  className='iconeMenu' />
-        </div>
-        <p>4</p>
-      </section>
+      <SensoresAtivos />
+      <SensoresTipo />
     </article>
 
     <article className='contato'>
+      <div className="faleConosco">
       <h2>Contato</h2>
-      <p>Fale Conosco e Tire Suas Dúvidas</p>
-      <p className='email'><MdEmail />Email: smartcity@contato.com</p>
-      <div className='ultimaLinha'>
-      <p className='telefone'><MdPhone />Telefone: (19)94002-8922</p>
-      <a>Entre em Contato</a> 
-      </div>
-      
+      <p>Fale Conosco e Tire Suas Dúvidas</p>  
+      </div>      
+      <a>Saiba Mais</a> 
     </article>
     
     </main>

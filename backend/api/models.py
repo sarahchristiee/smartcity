@@ -27,7 +27,7 @@ class Sensores(models.Model):
     unidade_med = models.CharField(max_length=255)
     longitude = models.FloatField()
     latitude = models.FloatField()
-    status = models.BooleanField(default=True)
+    status = models.BooleanField(default=False)
     id_ambiente = models.ForeignKey(Ambientes, on_delete=models.CASCADE)
 
     def __str__(self):

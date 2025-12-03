@@ -1,42 +1,74 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { BarChart } from "@mui/x-charts/BarChart";
+import { MdOutlineSensors } from "react-icons/md";
+import "./SensoresTipo.css";
 
 export default function GraficoBarrasLimpo() {
-  const labels = ["Campo A", "Campo B", "Campo C", "Campo D"];
-  const valores = [30, 50, 20, 70];
+  const [labels, setLabels] = useState([]);
+  const [valores, setValores] = useState([]);
+
+  useEffect(() => {
+    const token = localStorage.getItem("access_token");
+
+    fetch("http://localhost:8000/api/sensores/", {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => {
+        if (response.ok) return response.json();
+        throw new Error("Não autorizado");
+      })
+      .then((sensores) => {
+        console.log("Sensores recebidos:", sensores);
+
+        const contagem = sensores.reduce((acc, item) => {
+          acc[item.sensor] = (acc[item.sensor] || 0) + 1;
+          return acc;
+        }, {});
+
+        setLabels(Object.keys(contagem));
+        setValores(Object.values(contagem));
+      })
+      .catch((err) => console.error("Erro ao buscar sensores:", err));
+  }, []);
 
   return (
-    <BarChart
-      width={400}
-      height={250}
-      xAxis={[
-        {
-          data: labels,
-          scaleType: "band",
-          tick: { display: false },
-        },
-      ]}
-      yAxis={[
-        {
-          display: false,
-          tick: { display: false },
-          grid: { display: false },
-        },
-      ]}
-      series={[
-        {
-          data: valores,
-          label: "Valores",
-          valueFormatter: (v) => v,
-        },
-      ]}
-      slotProps={{
-        bar: {
-          label: true,
-          color: "#1976d2",
-        },
-      }}
-      padding={{ top: 20, right: 20, bottom: 20, left: 20 }}
-    />
+    <div className="sensoresTipo">
+      <h2 className="tituloSensoresTipo">
+        <MdOutlineSensors /> Sensores por tipo
+      </h2>
+
+      <BarChart
+        className="BarChart"
+        width={370}
+        height={120}
+        xAxis={[
+          {
+            data: labels,
+            scaleType: "band",
+          },
+        ]}
+        yAxis={[
+          {
+            display: false,
+            grid: { display: false },
+          },
+        ]}
+        series={[
+          {
+            data: valores,
+            color: "#027F7D",
+          },
+        ]}
+        slotProps={{
+          bar: {
+            label: true,
+          },
+        }}
+      />
+    </div>
   );
 }
