@@ -4,7 +4,7 @@
   font-family: var(--fonte);
 }
 
-h2 {
+.listaAmbientes h2 {
   text-align: center;
   margin-bottom: 2vh;
 }
@@ -15,7 +15,7 @@ h2 {
   gap: 2vh;
 }
 
-.card {
+.cardSala {
   background-color: #fff;
   border-radius: 1vh;
   padding: 20px;
@@ -23,7 +23,7 @@ h2 {
   transition: transform 0.2s ease;
 }
 
-.card:hover {
+.cardSala:hover {
   transform: translateY(-5px);
 }
 

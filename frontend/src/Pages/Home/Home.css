@@ -28,68 +28,19 @@ h1{
     width: 8vh;
 }
 
-.tituloGuia{
-    font-family: var(--fonte);
-    color: var(--icone-color);
+.dica{
+    font-size: 1.5vh;
 }
 
 .guia{
-    font-family: var(--fonte);
     display: flex;
     align-items: center;
-    font-weight: 300;    
+    gap: 5vh;
 }
-
-.guiaBalao{
-    display: flex;
-    flex-direction: column;
-    background-color: white;
-    font-size: 2vh;
-    width: 25%;
-    height: 28vh;
-    padding: 0 3vh 0 3vh;
-    border-radius: 4.5vh;
-    margin-right: 5vh;
-    box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
-}
-
-.guiaBalao h2{
-    color: var(--main-color);
-    font-size: 3vh;
-    font-weight: 600;
-    text-align: left;
-}
-
-.guiaBalao p{
-    font-size: 2.5vh;
-    font-weight: 500;
-    line-height: 1.2;
-}
-
-.iconeFundo{
-    color: var(--icone-fundo);
-    font-size: 7vh;
-    position: relative;
-    bottom: 1vh;
-    left: 84%;
-    bottom: 3vh;
-    z-index: 1;
-}
-
-.iconeFundoSensor{
-    color: var(--icone-fundo);
-    font-size: 8vh;
-    position: relative;
-    bottom: 1vh;
-    left: 84%;
-    bottom: 3vh;
-    z-index: 1;
-}
-
 
 
 .linha{
-    width: 90%;
+    width: 100%;
     border-top: 1px solid var(--cinza);
 }
 
@@ -98,11 +49,14 @@ h1{
     color: var(--icone-cor);
     display: flex;
     align-items: center;
-    font-size: 2.5vh;
+    gap: 2vh;
 }
 
 .divisor h2{
     font-weight: 400;
+    font-size: 3.5vh;
+    display: flex;
+    align-items: center;
 }
 
 
@@ -113,20 +67,19 @@ h1{
     gap: 5vh;   
 }
 
-
 .dadosBalao {
     background-color: white;
     font-size: 2vh;
-    width: 25%;
+    width: 30vh;
     height: 15vh;
     padding: 0 1vh 3vh 3vh;
-    border-radius: 4.5vh;
+    border-radius: 2vh;
     box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
 }
 
 
 .dadosBalao h2{
-    font-size: 3vh;
+    font-size: 2.5vh;
     font-weight: 600;
 }
 
@@ -159,7 +112,7 @@ h1{
     box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
     color: white;
     padding: 2vh 2vh 3vh 3vh;
-    border-radius: 3vh;
+    border-radius: 2vh;
     font-family: var(--fonte);
     text-align: left;
     font-size: 2vh;
@@ -167,7 +120,6 @@ h1{
     flex-direction: column;
     margin-top: 5vh;
     line-height: 0;
-    width: 88%;
 }
 
 .contato h2{

@@ -1,13 +1,16 @@
-import './Card.css'
-import { MdOutlineSensors } from "react-icons/md";
+import "./Card.css";
 
-export default function Card() {
+export default function Card({ icon, title, text }) {
   return (
     <div className="card">
-      <h2 className="card-title"> <MdOutlineSensors  /> Sensores</h2>
-      <p className="card-text">
-        Este é um texto que aparece quando você passa o mouse.
-      </p>
+      <div className="cardTitulo">
+        {icon && <span className="cardIcon">{icon}</span>}
+        <span>{title}</span>
+      </div>
+
+      <div className="cardConteudo">
+        {text}
+      </div>
     </div>
-  )
+  );
 }

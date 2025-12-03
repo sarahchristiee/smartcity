@@ -13,7 +13,7 @@ function App() {
   const location = useLocation();
 
   // guada os path pra depois dizes quais pag não mostrar o sidebar
-  const isLoginPage = location.pathname === '/Login' && '/ ';
+  const isLoginPage = location.pathname ===  '/';
 
   return (
     <div className={`appWrapper ${isMenuOpen ? "menuOpen" : ""}`}>
@@ -21,7 +21,6 @@ function App() {
       
       <div className="contentWrapper">
         <Routes>
-          <Route path='/Login' element={<Login />} />
           <Route path='/' element={<Login />} />
           <Route path='/Home' element={
             <PrivateRoute>

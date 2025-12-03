@@ -1,7 +1,12 @@
 import './Home.css'
 import '../../App.css'
 import Logo from '../../assets/imagens/logo.svg'
+
 import Card from '../../components/Card/Card';
+import SensoresAtivos from '../../components/SensoresAtivos/SensoresAtivos';
+import SensoresTipo from '../../components/SensoresTipo/SensoresTipo';
+
+
 import { 
   FaMapMarkerAlt, 
   FaHistory, 
@@ -11,9 +16,7 @@ import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
 export default function Home() {
   return (
     <main>
-      
     <section className="home">
-      
       <div className='bemVindo'>
        <h1>Bem-vindo ao <strong>Smart City</strong></h1>
       <figure>
@@ -30,23 +33,24 @@ export default function Home() {
 
     <article className='guia'>
       
-      <section className='guiaBalao'>
-        <h2>Sensores</h2>
-        <p>Monitore sensores de umidade, luminosidade, temperatura e contador de pessoas</p>
-        <MdOutlineSensors className='iconeFundoSensor' />
-      </section>
+      <Card
+        icon={<MdOutlineSensors />}
+        title="Sensores"
+        text="Monitore sensores de umidade, luminosidade, temperatura e contador de pessoas"
+      />
 
-      <section className='guiaBalao'>
-        <h2>Ambientes</h2>
-        <p>Tenha controle de quais salas cada sensor está captando dados</p>
-        <FaMapMarkerAlt className='iconeFundo'/>
-      </section>
+      <Card
+        icon={<FaMapMarkerAlt />}
+        title="Locais"
+        text="Tenha controle de quais salas cada sensor está captando dados"
+      />
 
-      <section className='guiaBalao'>
-        <h2>Histórico</h2>
-        <p>Acesse o histórico de registro de todos os sensores</p>
-        <FaHistory className='iconeFundo'/>
-      </section>
+      <Card
+        icon={<FaHistory />}
+        title="Histórico"
+        text="Acesse o histórico de registro de todos os sensores"
+      />
+
     </article>
 
     <section className='divisor'>

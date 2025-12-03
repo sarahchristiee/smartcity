@@ -14,7 +14,7 @@ export default function Sensores() {
     const token = localStorage.getItem('access_token');
 
     if (!token) {
-      navigate('/login');
+      navigate('/');
       return;
     }
 

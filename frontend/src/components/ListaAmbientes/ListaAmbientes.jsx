@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./ListaAmbientes.css";
 
 export default function ListaAmbientes() {
   const [ambientes, setAmbientes] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -26,25 +28,31 @@ export default function ListaAmbientes() {
           throw new Error('Não autorizado');
         }
       })
-      .then(data => setSensores(data))
-      .catch(err => console.error("Erro ao buscar sensores:", err));
-  }, []);
+
+      .then(data => setAmbientes(data))
+
+      .catch(err => console.error("Erro ao buscar ambientes:", err));
+  }, [navigate]);
 
   return (
     <div className="listaAmbientes">
-
       {ambientes.length === 0 ? (
         <p>Carregando...</p>
       ) : (
         <div className="cardsContainer">
           {ambientes.map((ambiente) => (
-            <div className="card" key={ambiente.id}>
+            <div className="cardSala" key={ambiente.id}>
               <div className="card-header">
                 <h3>{ambiente.descricao}</h3>
                 <p><strong>Local:</strong> {ambiente.id_local.local}</p>
               </div>
               <div className="card-footer">
-                <p><strong>Responsável:</strong> {ambiente.id_responsavel ? ambiente.id_responsavel.nome_responsavel : 'Não atribuído'}</p>
+                <p>
+                  <strong>Responsável:</strong>{" "}
+                  {ambiente.id_responsavel
+                    ? ambiente.id_responsavel.nome_responsavel
+                    : "Não atribuído"}
+                </p>
               </div>
             </div>
           ))}
