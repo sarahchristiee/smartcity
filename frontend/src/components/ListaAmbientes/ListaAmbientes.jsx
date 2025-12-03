@@ -2,37 +2,53 @@ import { useEffect, useState } from "react";
 import "./ListaAmbientes.css";
 
 export default function ListaAmbientes() {
-
   const [ambientes, setAmbientes] = useState([]);
 
   useEffect(() => {
-    async function carregarAmbientes() {
-      try {
-        const resposta = await fetch("http://localhost:8000/api/ambientes/");
-        const data = await resposta.json();
-        setAmbientes(data);
-      } catch (erro) {
-        console.error("Erro ao carregar ambientes:", erro);
-      }
+    const token = localStorage.getItem('access_token');
+
+    if (!token) {
+      navigate('/login');
+      return;
     }
 
-    carregarAmbientes();
+    fetch("http://localhost:8000/api/ambientes/", {
+      method: "GET",
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error('Não autorizado');
+        }
+      })
+      .then(data => setSensores(data))
+      .catch(err => console.error("Erro ao buscar sensores:", err));
   }, []);
 
   return (
     <div className="listaAmbientes">
-      <h2>Lista de Ambientes</h2>
 
       {ambientes.length === 0 ? (
         <p>Carregando...</p>
       ) : (
-        <ul>
-          {ambientes.map((amb) => (
-            <li key={amb.id}>
-              {amb.local}
-            </li>
+        <div className="cardsContainer">
+          {ambientes.map((ambiente) => (
+            <div className="card" key={ambiente.id}>
+              <div className="card-header">
+                <h3>{ambiente.descricao}</h3>
+                <p><strong>Local:</strong> {ambiente.id_local.local}</p>
+              </div>
+              <div className="card-footer">
+                <p><strong>Responsável:</strong> {ambiente.id_responsavel ? ambiente.id_responsavel.nome_responsavel : 'Não atribuído'}</p>
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

@@ -11,14 +11,13 @@
 
 .butoes{
     display: flex;
-    margin-left: 35vh;
     gap: 1vh;
-    text-align: center;
+    margin-left: 5vh;
 }
 
 button{
     background-color: white;
-    color: rgb(171, 171, 171);
+    color: black;
     border: none;
     font-family: var(--fonte);
     display: flex;
@@ -45,6 +44,7 @@ button:active {
 }
 
 .butoes button.ativo {
-  color: black;
+  color: white;
+  background-color: var(--main-color);
   transform: scale(0.97);
 }

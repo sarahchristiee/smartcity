@@ -43,7 +43,7 @@
 
 
 .mapaContainer p:hover {
-  background: #00703c;
+  background-color: #0d3b5e;
   transform: translate(-50%, -50%) scale(1.08);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }

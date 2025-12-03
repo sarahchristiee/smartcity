@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { 
   FaHome, 
   FaMapMarkerAlt, 
@@ -15,50 +15,62 @@ import "./SideMenu.css";
 function SideMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [hover, setHover] = useState(false);
+  const navigate = useNavigate();
 
   const menuItems = [
-    { icon: <FaHome />, label: "Home", route: "/" },
-    { icon: <MdOutlineSensors />, label: "Sensor", route: "/Sensores" },
-    { icon: <FaMapMarkerAlt />, label: "Local", route: "/Ambientes" },
+    { icon: <FaHome />, label: "Home", route: "/Home" , ariaLabel: "Ir para a página inicial"},
+    { icon: <MdOutlineSensors />, label: "Sensor", route: "/Sensores", ariaLabel: "Ir para a página de sensores" },
+    { icon: <FaMapMarkerAlt />, label: "Local", route: "/Ambientes", ariaLabel: "Ir para a página de ambientes" },
   ];
 
+  const handleLogout = () => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    navigate('/Login');
+  };
+
   return (
-    <div className={`sideMenu ${isOpen ? "open" : ""}`}>
+    <div className={`sideMenuWrapper ${isOpen ? "menuOpen" : ""}`}>
+      <div className={`sideMenu ${isOpen ? "open" : ""}`}>
 
-      {/* 🔵 BOTÃO DE ABRIR/FECHAR */}
-      <div
-        className="sideMenuToggle"
-        onClick={() => setIsOpen(!isOpen)}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-      >
-        {hover ? (
-          isOpen ? <FaChevronLeft className="seta" /> : <FaChevronRight className="seta" />
-        ) : (
-          <div className="sideMenuLine" />
-        )}
-      </div>
+        <div
+          className="sideMenuToggle"
+          onClick={() => setIsOpen(!isOpen)}
+          onMouseEnter={() => setHover(true)}
+          onMouseLeave={() => setHover(false)}
+        >
+          {hover ? (
+            isOpen ? <FaChevronLeft className="seta" /> : <FaChevronRight className="seta" />
+          ) : (
+            <div className="sideMenuLine" />
+          )}
+        </div>
 
-      {/* 🔵 LISTA DE ITENS */}
-      <ul className="sideMenuList">
-        {menuItems.map((item, index) => (
-          <li key={index} className="sideMenuItem">
-            <Link to={item.route} className="sideMenuLink">
-              {item.icon}
-              {isOpen && <span className="sideMenuLabel">{item.label}</span>}
-            </Link>
-          </li>
-        ))}
-      </ul>
+        {/* 🔵 LISTA DE ITENS */}
+        <ul className="sideMenuList">
+          {menuItems.map((item, index) => (
+            <li key={index} className="sideMenuItem">
+              <Link to={item.route} className="sideMenuLink" aria-label={item.ariaLabel}>
+                {item.icon}
+                {isOpen && <span className="sideMenuLabel">{item.label}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-      {/* 🔵 LOGOUT NO FINAL */}
-      <div className="logoutContainer">
-        <div className="sideMenuItem logoutButton">
-          <FaSignOutAlt />
-          {isOpen && <span className="sideMenuLabel">Logout</span>}
+
+        <div className="logoutContainer">
+          <div className="sideMenuItem logoutButton" onClick={handleLogout}>
+            <FaSignOutAlt />
+            {isOpen && <span className="sideMenuLabel">Logout</span>}
+          </div>
         </div>
       </div>
 
+      
+      <div className="contentArea">
+
+      </div>
     </div>
   );
 }

@@ -1,0 +1,55 @@
+/* CARD */
+.card {
+  width: 260px;
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  height: 12vh;
+
+  position: relative; /* necessário para posicionar o título com absolute */
+}
+
+
+.card h2 {
+  margin: 0;
+  font-family: var(--fonte);
+}
+
+
+.card-title {
+  position: absolute;
+  bottom: 5vh ;
+  font-size: 4vh;
+  font-weight: 600;
+  transition: 
+    top 0.3s ease,
+    right 0.3s ease,
+    left 0.3s ease,
+    font-size 0.3s ease,
+    opacity 0.3s ease;
+}
+
+
+.card:hover .card-title {
+  top: 1vh;
+  left: 2vh;
+  left: auto;
+  font-size: 2.5vh;
+}
+
+
+.card-text {
+  opacity: 0;
+  margin-top: 7vh;
+  color: rgb(90, 90, 90);
+  position: relative;
+  transition: opacity 0.3s ease, margin-top 0.3s ease;
+}
+
+/* TEXTO APARECE AO HOVER */
+.card:hover .card-text {
+  opacity: 1;
+  margin-top: 6vh; /* sobe um pouco */
+}

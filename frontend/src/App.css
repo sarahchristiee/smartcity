@@ -13,5 +13,20 @@
 }
 
 body{
-    background-color: var(--fundo-cor);
+  background-color: var(--fundo-cor);
+}
+
+.appWrapper {
+  display: flex;
+  transition: margin-left 0.3s ease;
+}
+
+.contentWrapper {
+  transition: margin-left 0.3s ease;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.appWrapper.menuOpen .contentWrapper {
+  margin-left: 200px;
 }

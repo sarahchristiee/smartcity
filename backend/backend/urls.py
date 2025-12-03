@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from api.views import *
+from rest_framework_simplejwt import views as jwt_views
 
 
 locais_list = LociasViewSet.as_view({'get': 'list', 'post': 'create'})
@@ -38,4 +39,9 @@ urlpatterns = [
 
     path('api/historico/', historico_list),
     path('api/historico/<int:pk>/', historico_detail),
+    
+    # Aunteticação
+    path('protected/', ProtectedView.as_view(), name='protected'),
+    path('api/token/', jwt_views.TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', jwt_views.TokenRefreshView.as_view(), name='token_refresh'),
 ]

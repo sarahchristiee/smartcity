@@ -1,0 +1,71 @@
+
+
+
+.login{
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    width: 100%;
+    height: 100vh;
+}
+
+form{
+    font-family: var(--fonte);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50vh;
+    margin-left: 20vh;
+}
+
+form h1{
+    font-weight: 500;
+    color: var(--main-color);
+    font-size: 8vh;
+
+}
+
+label{
+    font-size: 3vh;
+    margin-top: 4vh;
+}
+
+input{
+    background-color: var(--cinza);
+    border: none;
+    border-radius: 1vh;
+    padding-left: 1vh;
+    font-size: 2.5vh;
+    display: flex;
+    justify-content: center;
+    height: 5vh;
+}
+
+.buttonLogin{
+    background-color: var(--main-color);
+    color: white;
+    width: 12vh;
+    height: 8vh;
+    font-size: 3vh;
+    box-shadow: transparent;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4vh;
+}
+
+.buttonLogin:hover{
+    transform: inherit;
+}
+
+.imgLogin {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: auto;     
+  object-fit: cover;
+  z-index: -1;
+}

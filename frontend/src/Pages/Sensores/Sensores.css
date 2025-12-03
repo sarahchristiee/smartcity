@@ -1,21 +1,20 @@
 .sensores{
     font-family: var(--fonte);
-    text-align: center;
+    margin-left: 10vh;
 }
 
 .sensores h1{
     color: var(--main-color);
     font-weight: var(--peso-titulo);
     font-size: var(--tamanho-titulo);
+    text-align: center;
 }
 
 .cardSensor{
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    justify-content: center;
-    gap: 5vh;
-    width: 150vh;   
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vh;
+    width: fit-content;   
 }
 
 .sensorItem{
@@ -24,23 +23,38 @@
     border-radius: 3vh;
     padding: 2vh;
     text-align: left;
+    gap: 10vh;
+    transition: transform 0.2s ease;
 }
+
+.sensorItem:hover {
+  transform: translateY(-5px);
+}
+
 
 .sensorItem p{
     display: inline-flex;
-    inline-size: 13vh;
 }
+
+.linhaSesnor{
+    display: flex;
+    gap: 12vh; 
+    justify-content: space-between;
+    align-items: center;
+}
+
+
 
 .tipo{
     display: flex;
-    justify-content: center;
     align-items: center;
     background-color: var(--main-color);
     text-align: center;
-    width: 15vh;
+    width: fit-content;
     border-radius: 2vh;
     color: white;
-
+    padding: 0 1.5vh 0 1.5vh;
+    gap: 1vh;
 }
 
 .dropdownFiltro {

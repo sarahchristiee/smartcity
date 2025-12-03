@@ -1,20 +1,17 @@
 .sideMenu {
   width: 60px;
-  background-color: var(--fundo-cor);
-  color: var(--icone-cor);
-  font-family: var(--fonte);
+  background-color: var(--fundo-cor, #2c3e50);
+  color: var(--icone-cor, #ecf0f1);
+  font-family: var(--fonte, Arial, sans-serif);
   border-right: 1px solid rgba(128, 128, 128, 0.279);
   height: 100vh;
-
   position: fixed;
   top: 0;
   left: 0;
-
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* lista em cima / logout embaixo */
+  justify-content: space-between;
   align-items: center;
-
   transition: width 0.3s ease;
   z-index: 1000;
 }
@@ -23,22 +20,19 @@
   width: 200px;
 }
 
-/* 🔵 BOTÃO DE ABRIR/FECHAR FIXO */
 .sideMenuToggle {
   position: absolute;
-  right: -12px;
+  right: -15px;
   top: 50%;
   transform: translateY(-50%);
   width: 24px;
   height: 40px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-
-  color: var(--icone-cor);
-  transition: color 0.2s;
+  color: var(--icone-cor, #ecf0f1);
+  transition: color 0.2s ease;
   z-index: 2000;
 }
 
@@ -46,45 +40,44 @@
   color: #c2c2c2;
 }
 
-/* 🔵 Linha vertical */
 .sideMenuLine {
   width: 0.8vh;
   height: 8vh;
   border-radius: 10vh;
-  background-color: var(--icone-cor);
+  background-color: var(--icone-cor, #ecf0f1);
   transition: 0.3s;
 }
 
-/* 🔵 Ícones de seta */
+
 .seta {
   width: 10vh;
   height: 8vh;
-  color: var(--icone-cor);
+  color: var(--icone-cor, #ecf0f1);
 }
 
-/* 🔵 LISTA */
+
 .sideMenuList {
   list-style: none;
   padding: 0;
-  margin-top: 50px; 
+  margin-top: 50px;
   width: 100%;
 }
 
-/* 🔵 ITENS */
+
 .sideMenuItem {
   display: flex;
   align-items: center;
   padding: 15px;
   cursor: pointer;
-  font-size: 3vh;
-  transition: background-color 0.2s;
+  font-size: 4vh;
+  transition: background-color 0.2s ease;
 }
 
 .sideMenuItem:hover {
-  background-color: var(--hover-cor);
+  background-color: var(--hover-cor, #34495e);
 }
 
-/* 🔵 LINKS */
+
 .sideMenuLink {
   display: flex;
   align-items: center;
@@ -93,12 +86,13 @@
   width: 100%;
 }
 
+
 .sideMenuLabel {
   margin-left: 15px;
   font-size: 16px;
+  white-space: nowrap;
 }
 
-/* 🔵 LOGOUT NO FINAL */
 .logoutContainer {
   width: 100%;
   margin-bottom: 25px;
@@ -111,9 +105,22 @@
   padding: 15px;
   cursor: pointer;
   width: 100%;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease;
 }
 
+
 .logoutButton:hover {
-  background-color: var(--hover-cor);
+  background-color: inherit;
+}
+
+
+.sideMenuWrapper.menuOpen .contentArea {
+  margin-left: 200px;
+  transition: margin-left 0.3s ease;
+}
+
+.contentArea {
+  transition: margin-left 0.3s ease;
+  padding: 20px;
+  width: 100%;
 }

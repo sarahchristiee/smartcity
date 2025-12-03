@@ -1,0 +1,42 @@
+.listaAmbientes {
+  margin-top: 10vh;
+  margin-left: 5vh;
+  font-family: var(--fonte);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 2vh;
+}
+
+.cardsContainer {
+  display:flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 1vh;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.card-footer p {
+  font-size: 14px;
+  color: #555;
+}
+
+.card-footer strong {
+  font-weight: 500;
+}

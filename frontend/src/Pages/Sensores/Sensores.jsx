@@ -1,4 +1,9 @@
 import { useEffect, useState } from "react";
+// icones
+import { FaLightbulb, FaTemperatureLow } from "react-icons/fa";
+import { FaPeopleGroup } from "react-icons/fa6";
+import { MdWaterDrop } from "react-icons/md";
+
 import './Sensores.css';
 
 export default function Sensores() {
@@ -6,8 +11,27 @@ export default function Sensores() {
   const [filtroTipo, setFiltroTipo] = useState("todos");
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/sensores/")
-      .then(response => response.json())
+    const token = localStorage.getItem('access_token');
+
+    if (!token) {
+      navigate('/login');
+      return;
+    }
+
+    fetch("http://localhost:8000/api/sensores/", {
+      method: "GET",
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error('Não autorizado');
+        }
+      })
       .then(data => setSensores(data))
       .catch(err => console.error("Erro ao buscar sensores:", err));
   }, []);
@@ -19,10 +43,18 @@ export default function Sensores() {
 
   const tipos = [...new Set(sensores.map(s => s.sensor))];
 
-  return (
-    <div className='sensores'>
-      <h1>Sensores</h1>
+  const icones = {
+    temperatura : <FaTemperatureLow />,
+    umidade : <MdWaterDrop />,
+    luminosidade: <FaLightbulb />,
+    contador: <FaPeopleGroup />,
+  }
 
+  return (
+        <div className='sensores'>
+          <h1>Sensores</h1>
+
+          <div className="filtroWrapper">
       <select
         className="dropdownFiltro"
         value={filtroTipo}
@@ -33,13 +65,14 @@ export default function Sensores() {
           <option key={i} value={t}>{t}</option>
         ))}
       </select>
+    </div>
 
-      <div className="cardSensor">
+      <div className="cardSensor">       
         {sensoresFiltrados.map(s => (
           <div className="sensorItem" key={s.id}>
             <div className="linhaSesnor">
               <p>Sensor #{s.id}</p>
-              <p className="tipo">{s.sensor}</p>
+              <p className="tipo">{icones[s.sensor]}  {s.sensor}</p>  
             </div>
 
             <p>Status: {s.status ? "Ativo" : "Inativo"}</p>

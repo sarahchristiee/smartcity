@@ -1,6 +1,7 @@
 import './Home.css'
 import '../../App.css'
 import Logo from '../../assets/imagens/logo.svg'
+import Card from '../../components/Card/Card';
 import { 
   FaMapMarkerAlt, 
   FaHistory, 
@@ -10,6 +11,7 @@ import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
 export default function Home() {
   return (
     <main>
+      
     <section className="home">
       
       <div className='bemVindo'>
@@ -18,7 +20,6 @@ export default function Home() {
        <img src={Logo} alt="Logo Smart City" className='logo'/>
       </figure> 
       </div>
-      
       
     </section>
 
@@ -32,7 +33,7 @@ export default function Home() {
       <section className='guiaBalao'>
         <h2>Sensores</h2>
         <p>Monitore sensores de umidade, luminosidade, temperatura e contador de pessoas</p>
-        <MdOutlineSensors className='iconeFundo' />
+        <MdOutlineSensors className='iconeFundoSensor' />
       </section>
 
       <section className='guiaBalao'>
@@ -71,7 +72,7 @@ export default function Home() {
 
       <section className='dadosBalao'>
         <div className='tituloBalaoDados'>
-          <h2>Total Locais</h2> <MdOutlineSensors className='iconeMenu' />
+          <h2>Total Locais</h2> <FaMapMarkerAlt  className='iconeMenu' />
         </div>
         <p>4</p>
       </section>
