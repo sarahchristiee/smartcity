@@ -5,9 +5,10 @@ import Logo from '../../assets/imagens/logo.svg'
 import Card from '../../components/Card/Card';
 import SensoresAtivos from '../../components/SensoresAtivos/SensoresAtivos';
 import SensoresTipo from '../../components/SensoresTipo/SensoresTipo';
+import SensoresLocal from '../../components/SensoresaLocal/SensoresLocal';
 
 import { FaMapMarkerAlt, FaHistory } from "react-icons/fa";
-import { MdOutlineSensors, MdEmail, MdPhone} from "react-icons/md";
+import { MdOutlineSensors, MdEmail} from "react-icons/md";
 
 export default function Home() {
   return (
@@ -57,12 +58,13 @@ export default function Home() {
     <article className='dados'>
       <SensoresAtivos />
       <SensoresTipo />
+      <SensoresLocal />
     </article>
 
     <article className='contato'>
       <div className="faleConosco">
       <h2>Contato</h2>
-      <p>Fale Conosco e Tire Suas Dúvidas</p>  
+      <p><MdEmail /> smart@city.com</p>  
       </div>      
       <a>Saiba Mais</a> 
     </article>
