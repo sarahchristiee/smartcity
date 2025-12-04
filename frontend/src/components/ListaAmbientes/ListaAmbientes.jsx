@@ -3,17 +3,20 @@ import { useNavigate } from "react-router-dom";
 import "./ListaAmbientes.css";
 
 export default function ListaAmbientes() {
-  const [ambientes, setAmbientes] = useState([]);
-  const navigate = useNavigate();
+  const [ambientes, setAmbientes] = useState([]); // guarda os ambiente
+  const navigate = useNavigate(); // puxa o navigate
 
+  // fetch
   useEffect(() => {
     const token = localStorage.getItem('access_token');
 
+    // se não tiver logado como token manda direto pro login protegendo a pag
     if (!token) {
       navigate('/login');
       return;
     }
 
+    // puxando do back com o token
     fetch("http://localhost:8000/api/ambientes/", {
       method: "GET",
       headers: {
@@ -29,8 +32,10 @@ export default function ListaAmbientes() {
         }
       })
 
+      // puxa as info do ambiente
       .then(data => setAmbientes(data))
 
+      //se der erro
       .catch(err => console.error("Erro ao buscar ambientes:", err));
   }, [navigate]);
 

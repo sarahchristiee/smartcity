@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 // icones
 import { FaLightbulb, FaTemperatureLow } from "react-icons/fa";
 import { FaPeopleGroup } from "react-icons/fa6";

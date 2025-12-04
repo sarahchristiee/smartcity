@@ -41,10 +41,11 @@ export default function GraficoBarrasLimpo() {
         <MdOutlineSensors /> Sensores por tipo
       </h2>
 
+      {/* Componente importado da biblioteca MUI X */}
       <BarChart
         className="BarChart"
-        width={370}
-        height={120}
+        width={355}
+        height={130}
         xAxis={[
           {
             data: labels,

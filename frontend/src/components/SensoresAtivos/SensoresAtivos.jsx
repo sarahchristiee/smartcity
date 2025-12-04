@@ -59,6 +59,7 @@ export default function SensoresAtivos() {
         <MdOutlineSensors /> Sensores Ativos
       </h2>
 
+      {/* Componente importado da biblioteca MUI X */}
       <PieChart
         className="PieChart"
         series={[

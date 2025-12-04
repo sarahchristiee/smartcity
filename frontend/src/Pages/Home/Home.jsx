@@ -1,12 +1,15 @@
+// estilo e imagem
 import './Home.css'
 import '../../App.css'
 import Logo from '../../assets/imagens/logo.svg'
 
+// componentes importados
 import Card from '../../components/Card/Card';
 import SensoresAtivos from '../../components/SensoresAtivos/SensoresAtivos';
 import SensoresTipo from '../../components/SensoresTipo/SensoresTipo';
 import SensoresLocal from '../../components/SensoresaLocal/SensoresLocal';
 
+// icones
 import { FaMapMarkerAlt, FaHistory } from "react-icons/fa";
 import { MdOutlineSensors, MdEmail} from "react-icons/md";
 

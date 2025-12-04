@@ -1,9 +1,9 @@
 .sensoresLocal{
     background-color: white;
     box-shadow: 2px 2px 4px rgba(162, 162, 162, 0.504);
-    padding: 2vh;
     border-radius: 2vh;
-    width: 50vh;
+    width: 52vh;
+    padding: 2vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -19,6 +19,9 @@
     align-self: flex-start;  
 }
 
-.PieChart{
-    margin: 0 auto;
+.PieChartLocal{
+    display: flex;
+    align-items: center;
+    position: relative;
+    top: 2vh;
 }

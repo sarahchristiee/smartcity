@@ -7,6 +7,7 @@ import { useState } from "react";
 
 export default function Ambientes() {
 
+  // guarda o estado do botão pra trocar o componente de mapa lista
   const [componenteAtual, setComponenteAtual] = useState("A");
 
   return (
@@ -28,6 +29,7 @@ export default function Ambientes() {
         </button>
       </div>
       
+      {/* nome dos "estados" dos componentes */}
       {componenteAtual === "A" && <MapaLabs />}
       {componenteAtual === "B" && <ListaAmbientes />}
         

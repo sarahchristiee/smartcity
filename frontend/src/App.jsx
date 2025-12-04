@@ -22,6 +22,8 @@ function App() {
       <div className="contentWrapper">
         <Routes>
           <Route path='/' element={<Login />} />
+
+          {/* rotas privadas */}
           <Route path='/Home' element={
             <PrivateRoute>
               <Home />
