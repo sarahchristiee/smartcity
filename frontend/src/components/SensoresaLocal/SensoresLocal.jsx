@@ -6,10 +6,10 @@ import './SensoresLocal.css'
 
 // guarda o valor de cada tipo
 const data = [
-  { label: 'Group A', value: 400 },
-  { label: 'Group B', value: 300 },
-  { label: 'Group C', value: 300 },
-  { label: 'Group D', value: 200 },
+  { label: 'Lab INF A01', value: 100 },
+  { label: 'Lab INF A02', value: 30 },
+  { label: 'Lab INF A03', value: 150 },
+  { label: 'Lab INF A04', value: 70 },
 ];
 
 export default function SensoresLocal() {

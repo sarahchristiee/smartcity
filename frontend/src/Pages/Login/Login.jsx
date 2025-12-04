@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './login.css';
 import ImgLogin from '../../assets/imagens/login.svg';
 
-
+// fetch
 const login = async (username, password) => {
   try {
     const response = await fetch('http://localhost:8000/api/token/', {
@@ -26,7 +26,9 @@ const login = async (username, password) => {
       localStorage.setItem('refresh_token', refresh);
 
       return true;
-    } else {
+    } 
+    // controle de erro/feedback
+    else {
       const errorData = await response.json();
       console.error('Erro ao fazer login:', errorData);
       return false;
@@ -38,18 +40,21 @@ const login = async (username, password) => {
 };
 
 export default function Login() {
+  // const pra armazenar user, senha, erro e loading, importa o navigate pra levar pra home depois de logado
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  // valiando as credenciais
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     const success = await login(username, password);
 
+    //se for igual o que ta armazenado da sucesso e leva pra home se ão exibemensagem de erro
     if (success) {
       navigate('/Home');
     } else {
@@ -61,6 +66,8 @@ export default function Login() {
 
   return (
     <div className="login">
+      
+      {/* formulário */}
       <form onSubmit={handleLogin}>
         <h1>Login</h1>
         <label htmlFor="username">Usuário</label>
@@ -80,6 +87,8 @@ export default function Login() {
           placeholder="Insira sua senha"
         />
         {error && <p style={{ color: 'red' }}>{error}</p>}
+
+        {/* feedback no botão pra mostrar que o form foi enviado e o sistema ta analizando */}
         <button type="submit" className="buttonLogin" disabled={loading}>
           {loading ? 'Carregando...' : 'Entrar'}
         </button>

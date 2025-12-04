@@ -10,12 +10,6 @@ export default function ListaAmbientes() {
   useEffect(() => {
     const token = localStorage.getItem('access_token');
 
-    // se não tiver logado como token manda direto pro login protegendo a pag
-    if (!token) {
-      navigate('/login');
-      return;
-    }
-
     // puxando do back com o token
     fetch("http://localhost:8000/api/ambientes/", {
       method: "GET",

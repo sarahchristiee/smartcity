@@ -11,13 +11,9 @@ export default function Sensores() {
   const [sensores, setSensores] = useState([]);
   const [filtroTipo, setFiltroTipo] = useState("todos");
 
+  // fetch
   useEffect(() => {
     const token = localStorage.getItem('access_token');
-
-    if (!token) {
-      navigate('/');
-      return;
-    }
 
     fetch("http://localhost:8000/api/sensores/", {
       method: "GET",
@@ -37,13 +33,15 @@ export default function Sensores() {
       .catch(err => console.error("Erro ao buscar sensores:", err));
   }, []);
 
-  const sensoresFiltrados =
+  // filtro por tipo
+  const filtroSensores =
     filtroTipo === "todos"
       ? sensores
       : sensores.filter(s => s.sensor === filtroTipo);
 
   const tipos = [...new Set(sensores.map(s => s.sensor))];
 
+  // icones que vão mudar dependendo do tipo
   const icones = {
     temperatura : <FaTemperatureLow />,
     umidade : <MdWaterDrop />,
@@ -56,6 +54,8 @@ export default function Sensores() {
           <h1>Sensores</h1>
 
           <div className="filtroWrapper">
+
+      {/* filtro */}      
       <select
         className="dropdownFiltro"
         value={filtroTipo}
@@ -69,14 +69,19 @@ export default function Sensores() {
     </div>
 
       <div className="cardSensor">       
-        {sensoresFiltrados.map(s => (
+        {filtroSensores.map(s => (
           <div className="sensorItem" key={s.id}>
             <div className="linhaSesnor">
               <p>Sensor #{s.id}</p>
+              {/* aqui vai mapear os icones pegando o respectivo por tipo, exibe o tipo por extenso tamb´me */}
               <p className="tipo">{icones[s.sensor]}  {s.sensor}</p>  
             </div>
 
-            <p>Status: {s.status ? "Ativo" : "Inativo"}</p>
+            {/* status com as bolinhas */}
+            <p className="status">
+              <span className={`statusDot ${s.status ? "ativo" : "inativo"}`}></span>
+              {s.status ? "Ativo" : "Inativo"}
+            </p>
           </div>
         ))}
       </div>

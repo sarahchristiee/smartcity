@@ -21,7 +21,7 @@ function SideMenu() {
     { icon: <FaHome />, label: "Home", route: "/Home" , ariaLabel: "Ir para a página inicial"},
     { icon: <MdOutlineSensors />, label: "Sensor", route: "/Sensores", ariaLabel: "Ir para a página de sensores" },
     { icon: <FaMapMarkerAlt />, label: "Local", route: "/Ambientes", ariaLabel: "Ir para a página de ambientes" },
-    { icon: <FaHistory/>, label: "Histórico", route: "/Histórico", ariaLabel: "Ir para a página de histórico" },
+    { icon: <FaHistory/>, label: "Histórico", route: "/Historico", ariaLabel: "Ir para a página de histórico" },
   ];
 
   const handleLogout = () => {

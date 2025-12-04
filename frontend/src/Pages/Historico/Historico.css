@@ -1,0 +1,13 @@
+.historico h1{
+  font-family: var(--fonte);
+  text-align: center;
+  font-size: var(--tamanho-titulo);
+  color: var(--main-color);
+  font-weight: var(--peso-titulo);
+}
+
+.historico p{
+  font-family: var(--fonte);
+  text-align: center;
+  color: var(--icone-cor);
+}

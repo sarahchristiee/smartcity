@@ -3,7 +3,7 @@
 }
 
 .ambiente h1{
-  font-weight: var(--titulo-pagina);
+  font-weight: var(--peso-titulo);
   text-align: center;
   font-size: var(--tamanho-titulo);
   color: var(--main-color);

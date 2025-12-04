@@ -44,7 +44,6 @@
 }
 
 
-
 .tipo{
     display: flex;
     align-items: center;
@@ -55,6 +54,27 @@
     color: white;
     padding: 0 1.5vh 0 1.5vh;
     gap: 1vh;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+}
+
+.statusDot {
+  width: 1.2vh;
+  height: 1.2vh;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.statusDot.ativo {
+  background-color: #2ecc71;
+}
+
+.statusDot.inativo {
+  background-color: #e74c3c;
 }
 
 .dropdownFiltro {

@@ -10,7 +10,7 @@ import SensoresTipo from '../../components/SensoresTipo/SensoresTipo';
 import SensoresLocal from '../../components/SensoresaLocal/SensoresLocal';
 
 // icones
-import { FaMapMarkerAlt, FaHistory } from "react-icons/fa";
+import { FaMapMarkerAlt, FaHistory, FaPhoneAlt } from "react-icons/fa";
 import { MdOutlineSensors, MdEmail} from "react-icons/md";
 
 export default function Home() {
@@ -26,11 +26,13 @@ export default function Home() {
       
     </section>
 
+    {/* linha que separa as categorias */}
     <section className='divisor'>
       <h2>Guia</h2>
       <hr className='linha' />
     </section>
 
+    {/* cards que explicam as funcionalidades do site, são componentes com props */}
     <article className='guia'>
       
       <Card
@@ -53,11 +55,13 @@ export default function Home() {
 
     </article>
 
+    {/* linha que separa as categoras */}
     <section className='divisor'>
       <h2>Dados</h2>
       <hr className='linha' />
     </section>
 
+    {/* balões que mostram gráficos com informações rápidas, cada u é um componente importado */}
     <article className='dados'>
       <SensoresAtivos />
       <SensoresTipo />
@@ -67,7 +71,9 @@ export default function Home() {
     <article className='contato'>
       <div className="faleConosco">
       <h2>Contato</h2>
-      <p><MdEmail /> smart@city.com</p>  
+      <p>Fale conosco e tire suas dúvidas</p>
+      <p><MdEmail /> smart@city.com </p>
+      <p><FaPhoneAlt /> (19) 94002-8922 </p>  
       </div>      
       <a>Saiba Mais</a> 
     </article>
