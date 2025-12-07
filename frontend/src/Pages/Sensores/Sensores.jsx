@@ -55,8 +55,9 @@ export default function Sensores() {
 
           <div className="filtroWrapper">
 
-      {/* filtro */}      
+      {/* filtro */}   
       <select
+        aria-label="Selecione a categoria"
         className="dropdownFiltro"
         value={filtroTipo}
         onChange={e => setFiltroTipo(e.target.value)}

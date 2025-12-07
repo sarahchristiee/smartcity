@@ -125,3 +125,12 @@
   padding: 20px;
   width: 100%;
 }
+
+
+.sideMenuFooter {
+  padding: 10px;
+  font-size: 12px;
+  color: var(--icone-cor);
+  text-align: center;
+  opacity: 0.7;
+}

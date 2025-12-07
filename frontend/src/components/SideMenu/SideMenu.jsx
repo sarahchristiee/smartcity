@@ -59,12 +59,23 @@ function SideMenu() {
         </ul>
 
 
-        <div className="logoutContainer">
-          <div className="sideMenuItem logoutButton" onClick={handleLogout}>
-            <FaSignOutAlt />
-            {isOpen && <span className="sideMenuLabel">Logout</span>}
+          <div className="sideMenuBottom">
+          <div className="logoutContainer">
+            <div className="sideMenuItem logoutButton" onClick={handleLogout}>
+              <FaSignOutAlt />
+              {isOpen && <span className="sideMenuLabel">Logout</span>}
+            </div>
           </div>
+
+          {isOpen && (
+            <div className="sideMenuFooter">
+              <span>Smart City ©</span>
+            </div>
+          )}
         </div>
+
+
+
       </div>
 
       
