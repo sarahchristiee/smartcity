@@ -128,6 +128,17 @@ http://localhost:8000
 ```
 
 ---
+## 🔒 Login
+ **Usuário:**
+```
+admin
+```
+**Senha:**
+```
+123
+```
+
+---
 
 ## 🗂️ Estrutura do Projeto
 
