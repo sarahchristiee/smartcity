@@ -131,7 +131,7 @@ http://localhost:8000
 ## 🔒 Login
  **Usuário:**
 ```
-admin
+senai
 ```
 **Senha:**
 ```
